@@ -1,0 +1,35 @@
+bright_base = 15
+bright_per = 0.20
+
+eco_base = 10
+eco_per = 0.22
+
+green_base = 0
+green_per = 0.25
+
+usages = [100,200,300,400,500]
+for usage in usages:
+    bright_cost = bright_base + usage * bright_per
+    eco_cost = eco_base + usage * eco_per
+    green_cost = green_base + usage * green_per
+    
+    electricity = {
+        "BrightPower": bright_cost,
+        "EcoEnergy": eco_cost,
+        "GreenSpark": green_cost,
+    }
+    
+    cheapest_brand = min(electricity, key=electricity.get)
+    cheapest_price = electricity[cheapest_brand]
+    expensive_brand = max(electricity, key=electricity.get)
+    expensive_price = electricity[expensive_brand]
+    print(f"KWH: {usage}")
+    print(f"Bright cost: ${bright_cost:.2f}")
+    print(f"Eco cost: ${eco_cost:.2f}")
+    print(f"Green spark: {green_cost:.2f}")
+    print(f"Cheapest option is: {cheapest_brand}, ${cheapest_price}")
+    print(f"KWH: {usage}")
+    print(f"Bright cost: ${bright_cost:.2f}")
+    print(f"Eco cost: ${eco_cost:.2f}")
+    print(f"Green spark: {green_cost:.2f}")
+    print(f"Most expensive option is: {expensive_brand}, ${expensive_price}")
