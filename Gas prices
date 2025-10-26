@@ -1,0 +1,22 @@
+shell_price = 1.60
+Bp_price = 1.55
+costco_price = 1.48
+
+liter_amounts = 10,20,30,40,50,60,70
+for liter in liter_amounts:
+    shell_cost = liter * shell_price
+    BP_cost = liter * Bp_price
+    costco_cost = liter * costco_price
+    
+    petrol_station = {
+        "Shell": shell_cost,
+        "BP": BP_cost,
+        "Costco": costco_cost,
+    }
+    cheapest_petrol = min(petrol_station, key=petrol_station.get)
+    cheapest_price = petrol_station[cheapest_petrol]
+    print(f"Liter: {liter}")
+    print(f"Shell: ${shell_cost:.2f}")
+    print(f"BP: ${BP_cost:.2f}")
+    print(f"Costco: ${costco_cost:.2f}")
+    print(f"Cheapest option: {cheapest_petrol}, ${cheapest_price:.2f}")
